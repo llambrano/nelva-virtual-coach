@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Virtual Coach patients — mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#127672}a:hover{color:#123F43}
+.vc-sort:focus-visible{outline:2px solid #2AB7B3;outline-offset:2px}
+.vc-open:focus-visible,.vc-chev:focus-visible,.vc-x:focus-visible,.vc-vid:focus-visible{outline:2px solid #2AB7B3;outline-offset:2px;border-radius:8px}
+.vc-vid-t{text-decoration:underline;text-decoration-color:#A9BAB7;text-underline-offset:3px}
+.vc-open::after{content:"";position:absolute;inset:0;z-index:1}
+.vc-scroll{overscroll-behavior:contain}
+.vc-scroll::-webkit-scrollbar{width:14px}
+.vc-scroll::-webkit-scrollbar-track{background:#E9EFED;border-radius:4px}
+.vc-scroll::-webkit-scrollbar-thumb{background:#9FDCC3;border:2px solid #E9EFED;border-radius:4px;min-height:48px}
+.vc-scroll::-webkit-scrollbar-thumb:active{background:#3FB090}
+.vc-scroll:focus-visible{outline:2px solid #2AB7B3;outline-offset:2px;border-radius:6px}
+</style>
+</helmet>
+<div data-vc-root="1" style="width: 390px; height: 2960px; position: relative; box-sizing: border-box; padding: 28px 16px; background: #F7F5F0; font-family: 'Source Sans 3', ui-sans-serif, system-ui, sans-serif; color: #123F43; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 24px">Virtual Coach</h1>
+<p style="margin: 0; font-size: 14px; color: #51686B">Patients currently enrolled in the 14-day Virtual Coach post-op program.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DCE6E4; border-radius: 16px; padding: 16px; box-shadow: 0 1px 2px rgba(18,63,67,.06), 0 2px 10px rgba(18,63,67,.05); display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 13px">Milestones: where patients are in the program</div>
+<div style="position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px">
+<div style="position: absolute; left: 10%; right: 10%; top: 44px; height: 3px; border-radius: 2px; background: #DCE6E4"></div>
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px"><div style="font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 22px; color: #123F43">{{m.d0}}</div><div style="width: 14px; height: 14px; border-radius: 50%; background: {{mc.d0}}; border: 3px solid #FFFFFF; box-shadow: 0 0 0 2px {{mc.d0}}"></div><div style="display: flex; flex-direction: column; align-items: center; gap: 1px"><div style="font-size: 12px; font-weight: 700; color: #123F43">Day 0</div><div style="font-size: 10.5px; color: #51686B; white-space: nowrap">days 0–2</div></div></div>
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px"><div style="font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 22px; color: #123F43">{{m.d3}}</div><div style="width: 14px; height: 14px; border-radius: 50%; background: {{mc.d3}}; border: 3px solid #FFFFFF; box-shadow: 0 0 0 2px {{mc.d3}}"></div><div style="display: flex; flex-direction: column; align-items: center; gap: 1px"><div style="font-size: 12px; font-weight: 700; color: #123F43">Day 3</div><div style="font-size: 10.5px; color: #51686B; white-space: nowrap">days 3–6</div></div></div>
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px"><div style="font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 22px; color: #123F43">{{m.d7}}</div><div style="width: 14px; height: 14px; border-radius: 50%; background: {{mc.d7}}; border: 3px solid #FFFFFF; box-shadow: 0 0 0 2px {{mc.d7}}"></div><div style="display: flex; flex-direction: column; align-items: center; gap: 1px"><div style="font-size: 12px; font-weight: 700; color: #123F43">Day 7</div><div style="font-size: 10.5px; color: #51686B; white-space: nowrap">days 7–9</div></div></div>
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px"><div style="font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 22px; color: #123F43">{{m.d10}}</div><div style="width: 14px; height: 14px; border-radius: 50%; background: {{mc.d10}}; border: 3px solid #FFFFFF; box-shadow: 0 0 0 2px {{mc.d10}}"></div><div style="display: flex; flex-direction: column; align-items: center; gap: 1px"><div style="font-size: 12px; font-weight: 700; color: #123F43">Day 10</div><div style="font-size: 10.5px; color: #51686B; white-space: nowrap">days 10–13</div></div></div>
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px"><div style="font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 22px; color: #123F43">{{m.d14}}</div><div style="width: 14px; height: 14px; border-radius: 50%; background: {{mc.d14}}; border: 3px solid #FFFFFF; box-shadow: 0 0 0 2px {{mc.d14}}"></div><div style="display: flex; flex-direction: column; align-items: center; gap: 1px"><div style="font-size: 12px; font-weight: 700; color: #123F43">Day 14</div><div style="font-size: 10.5px; color: #51686B; white-space: nowrap">last day</div></div></div>
+</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DCE6E4; border-radius: 16px; padding: 16px; box-shadow: 0 1px 2px rgba(18,63,67,.06), 0 2px 10px rgba(18,63,67,.05); display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 13px">Virtual Coach patients</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div style="background: #F7F5F0; border-radius: 10px; padding: 12px; text-align: center">
+<div style="font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 20px">{{stats.enrolled}}</div>
+<div style="font-size: 12px; color: #51686B">enrolled</div>
+</div>
+<div style="background: #F7F5F0; border-radius: 10px; padding: 12px; text-align: center">
+<div style="font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 20px">{{stats.week1}}</div>
+<div style="font-size: 12px; color: #51686B">in first week</div>
+</div>
+<div style="background: #F7F5F0; border-radius: 10px; padding: 12px; text-align: center">
+<div style="font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 20px">{{stats.week2}}</div>
+<div style="font-size: 12px; color: #51686B">in second week</div>
+</div>
+</div>
+<label style="display: flex; align-items: center; gap: 8px; border: 1.5px solid #DCE6E4; border-radius: 10px; padding: 0 12px; min-height: 44px">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#51686B" stroke-width="2" style="width: 15px; height: 15px; flex: none"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4.3-4.3"></path></svg>
+<input type="text" placeholder="Search by name or email" aria-label="Search by name or email" style="border: none; outline: none; font-family: inherit; font-size: 14px; width: 100%; background: none; color: #123F43">
+</label>
+<div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px">
+<div style="font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: #51686B; margin-right: 2px">Sort by</div>
+<sc-for list="{{cols}}" as="c" hint-placeholder-count="4">
+<button type="button" class="vc-sort" onClick="{{c.sort}}" aria-pressed="{{c.pressed}}" style="display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 12px; border-radius: 999px; cursor: pointer; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 12px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid {{c.bd}}">{{c.label}}
+<sc-if value="{{c.asc}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 12px; height: 12px"><path d="m6 15 6-6 6 6"></path></svg></sc-if>
+<sc-if value="{{c.desc}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 12px; height: 12px"><path d="m6 9 6 6 6-6"></path></svg></sc-if>
+</button>
+</sc-for>
+</div>
+<div style="border: 1px solid #DCE6E4; border-radius: 10px; overflow: hidden">
+<sc-for list="{{patients}}" as="p" hint-placeholder-count="15">
+<div data-vc-card="1" style="position: relative; cursor: pointer; display: flex; flex-direction: column; gap: 12px; padding: 14px; border-top: 1px solid #DCE6E4; background: {{p.rowBg}}; box-shadow: {{p.rowRing}}">
+<div style="display: flex; align-items: center; gap: 12px">
+<button type="button" class="vc-open" onClick="{{p.open}}" aria-label="Open the patient chart for {{p.name}}" style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; background: none; border: none; padding: 0; cursor: pointer; font: inherit; color: inherit; text-align: left">
+<div style="flex: none; width: 36px; height: 36px; border-radius: 999px; background: #DDF4EC; color: #127672; display: flex; align-items: center; justify-content: center; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 12px">{{p.initials}}</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+<div style="font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 14px">{{p.name}}</div>
+<div style="font-size: 12.5px; color: #51686B; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{p.email}}</div>
+</div>
+</button>
+<button type="button" class="vc-chev" onClick="{{p.open}}" aria-label="Open the patient chart for {{p.name}}" style="flex: none; width: 44px; height: 44px; margin: -10px -12px -10px 0; display: flex; align-items: center; justify-content: center; color: {{p.chevColor}}; background: none; border: none; padding: 0; cursor: pointer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px"><path d="m9 6 6 6-6 6"></path></svg></button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+<div style="font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 12.5px; white-space: nowrap">Day {{p.day}} <span style="color: #51686B; font-weight: 700">of 14</span></div>
+<sc-if value="{{p.isW1}}" hint-placeholder-val="{{true}}"><div style="display: flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; background: #DDF4EC; color: #127672; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 11px; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 50%; background: #127672"></span>Week 1</div></sc-if>
+<sc-if value="{{p.isW2}}" hint-placeholder-val="{{false}}"><div style="display: flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; background: #E8F0F6; color: #2C5F82; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 11px; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 50%; background: #2C5F82"></span>Week 2</div></sc-if>
+<sc-if value="{{p.isFinal}}" hint-placeholder-val="{{false}}"><div style="display: flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; background: #FDF1DF; color: #8A560C; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 11px; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 50%; background: #8A560C"></span>Final days</div></sc-if>
+<sc-if value="{{p.isDone}}" hint-placeholder-val="{{false}}"><div style="display: flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; background: #E9EFED; color: #51686B; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 11px; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 50%; background: #51686B"></span>Completed</div></sc-if>
+</div>
+<div role="img" aria-label="Day {{p.day}} of 14" style="display: flex; gap: 3px">
+<sc-for list="{{p.segs}}" as="s" hint-placeholder-count="15">
+<sc-if value="{{s.done}}" hint-placeholder-val="{{false}}"><span style="flex: 1; height: 6px; border-radius: 2px; background: #127672"></span></sc-if>
+<sc-if value="{{s.today}}" hint-placeholder-val="{{false}}"><span style="flex: 1; height: 6px; border-radius: 2px; background: #2AB7B3; box-shadow: 0 0 0 2px rgba(42,183,179,.25)"></span></sc-if>
+<sc-if value="{{s.todo}}" hint-placeholder-val="{{true}}"><span style="flex: 1; height: 6px; border-radius: 2px; background: #E9EFED"></span></sc-if>
+<sc-if value="{{s.past}}" hint-placeholder-val="{{false}}"><span style="flex: 1; height: 6px; border-radius: 2px; background: #DCE6E4"></span></sc-if>
+<sc-if value="{{s.gap}}" hint-placeholder-val="{{false}}"><span style="flex: none; width: 6px"></span></sc-if>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-weight: 600; font-size: 13.5px; white-space: nowrap">{{p.date}}</div>
+<div style="font-size: 12px; color: #51686B">{{p.ago}}</div>
+</div>
+<sc-if value="{{p.isDone}}" hint-placeholder-val="{{false}}"><div style="font-size: 12.5px; color: #51686B">Program complete</div></sc-if>
+<sc-if value="{{p.active}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; align-items: center; gap: 8px">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#127672" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 15px; height: 15px; flex: none"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 1px">
+<div style="font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 13px">Day {{p.nextDay}}</div>
+<div style="font-size: 12px; color: #51686B">{{p.nextWhen}}</div>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{showChart}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; z-index: 5; background: rgba(12,43,46,.55)"></div>
+<div role="dialog" aria-modal="true" aria-label="Patient chart for {{chart.name}}" style="position: absolute; left: 0; right: 0; top: {{chartTop}}px; height: 844px; z-index: 6; box-sizing: border-box; background: #F7F5F0; padding: 16px 16px 0; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 12px 40px rgba(12,43,46,.3)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="width: 52px; height: 52px; border-radius: 50%; background: #DDF4EC; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#127672" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width: 24px; height: 24px"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
+</div>
+<h1 style="margin: 0; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 20px">Patient Chart</h1>
+</div>
+<button type="button" class="vc-x" aria-label="Close patient chart" onClick="{{closeChart}}" style="flex: none; width: 44px; height: 44px; border-radius: 10px; border: none; background: #123F43; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="width: 18px; height: 18px"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+</button>
+</div>
+<div style="flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-bottom: 12px; border-bottom: 1px solid #DCE6E4">
+<button type="button" style="height: 44px; border-radius: 8px; border: 1px solid #DCE6E4; background: #F1EEE7; color: #123F43; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: .04em; cursor: pointer">RESET PROGRESS</button>
+<button type="button" style="height: 44px; border-radius: 8px; border: none; background: #123F43; color: #FFFFFF; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: .04em; cursor: pointer">REPORT</button>
+</div>
+<div class="vc-scroll" tabindex="0" aria-label="Patient record" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 2px 10px 24px 2px; margin-right: -12px">
+<div style="display: flex; align-items: center; gap: 12px; background: #FFFFFF; border: 1px solid #DCE6E4; border-radius: 8px; padding: 0 14px; height: 40px; font-size: 13px">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#127672" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 15px; height: 15px; flex: none"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>{{chart.name}}
+</div>
+<div style="display: flex; align-items: center; gap: 12px; background: #FFFFFF; border: 1px solid #DCE6E4; border-radius: 8px; padding: 0 14px; height: 40px; font-size: 13px">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#127672" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 15px; height: 15px; flex: none"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>{{chart.email}}
+</div>
+<div style="display: flex; align-items: center; gap: 12px; background: #FFFFFF; border: 1px solid #DCE6E4; border-radius: 8px; padding: 0 14px; height: 40px; font-size: 13px">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#127672" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 15px; height: 15px; flex: none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg>{{chart.phone}}
+</div>
+<div style="margin-top: 10px; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #51686B">Consent videos</div>
+<div style="display: flex; align-items: center; gap: 12px; background: #FFFFFF; border: 1px solid #DCE6E4; border-radius: 8px; padding: 0 14px; height: 40px; font-size: 13px">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#127672" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 15px; height: 15px; flex: none"><rect x="2" y="6" width="14" height="12" rx="2"></rect><path d="m16 10 6-3v10l-6-3"></path></svg>Videos Watched: None
+</div>
+<div style="margin-top: 10px; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #51686B">Virtual coach</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #FFFFFF; border: 1px solid #DCE6E4; border-radius: 8px; padding: 8px 8px 8px 12px">
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #DDF4EC; color: #127672; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 12px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #2AB7B3"></span>Active</span>
+<span style="font-size: 12.5px; color: #51686B">Emails on days 0, 3, 7, 10, 14</span>
+</div>
+<button type="button" class="vc-x" style="flex: none; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 12px; border-radius: 8px; border: 1.5px solid #E7C3BF; background: #FFFFFF; color: #B3261E; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 13px; cursor: pointer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="width: 15px; height: 15px"><circle cx="12" cy="12" r="9"></circle><path d="M10 9v6M14 9v6"></path></svg>Deactivate</button>
+</div>
+<sc-for list="{{chart.emails}}" as="em" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 12px; background: #FFFFFF; border: 1px solid #DCE6E4; border-radius: 8px; padding: 0 14px; height: 40px; font-size: 13px">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#127672" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 15px; height: 15px; flex: none"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>{{em.text}}
+</div>
+</sc-for>
+<div style="margin-top: 10px; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #51686B">PostOp Videos</div>
+<sc-for list="{{chart.videos}}" as="vd" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #FFFFFF; border: 1px solid #DCE6E4; border-radius: 8px; padding: 6px 14px; min-height: 40px; box-sizing: border-box; font-size: 13px">
+<button type="button" class="vc-vid" onClick="{{vd.open}}" aria-label="Play the {{vd.title}} video" style="display: flex; align-items: center; gap: 10px; background: none; border: none; padding: 6px 0; min-height: 36px; cursor: pointer; font: inherit; color: #123F43; text-align: left"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#127672" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; flex: none"><circle cx="12" cy="12" r="9"></circle><path d="m10 8.5 5 3.5-5 3.5z" fill="#127672"></path></svg><span class="vc-vid-t">{{vd.title}}</span></button>
+<sc-if value="{{vd.watched}}" hint-placeholder-val="{{true}}"><div style="display: flex; align-items: center; gap: 6px; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 12px; color: #127672; text-align: right"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#127672" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; flex: none"><path d="m5 12 5 5 9-10"></path></svg>{{vd.status}}</div></sc-if>
+<sc-if value="{{vd.notWatched}}" hint-placeholder-val="{{false}}"><div style="font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 12px; color: #51686B; text-align: right">{{vd.status}}</div></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{videoOpen}}" hint-placeholder-val="{{false}}">
+<div role="dialog" aria-modal="true" aria-label="{{videoTitle}} video" style="position: absolute; left: 0; right: 0; top: {{chartTop}}px; height: 844px; z-index: 10; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; background: rgba(12,43,46,.78)">
+<button type="button" aria-label="Close video" onClick="{{closeVideo}}" style="position: absolute; inset: 0; background: none; border: none; cursor: pointer"></button>
+<div style="position: relative; width: 100%; background: #0C2B2E; border-radius: 14px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.45)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 16px; color: #FFFFFF">
+<div style="display: flex; flex-direction: column; gap: 1px; min-width: 0">
+<div style="font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 14px">{{videoTitle}}</div>
+<div style="font-size: 11.5px; color: #9FC3BE">PostOp video · {{videoNote}}</div>
+</div>
+<button type="button" class="vc-x" aria-label="Close video" onClick="{{closeVideo}}" style="flex: none; width: 44px; height: 44px; border-radius: 10px; border: none; background: rgba(255,255,255,.1); color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="width: 18px; height: 18px"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+</button>
+</div>
+<div style="position: relative; height: 202px; background: linear-gradient(135deg, #123F43 0%, #0C2B2E 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+<div style="width: 60px; height: 60px; border-radius: 50%; background: rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" viewBox="0 0 24 24" style="width: 24px; height: 24px; margin-left: 3px"><path d="M7 4.5v15l12-7.5z" fill="#FFFFFF"></path></svg>
+</div>
+<div style="font-size: 12px; color: #9FC3BE">The {{videoTitle}} video plays here</div>
+<div style="position: absolute; left: 14px; right: 14px; bottom: 12px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.2)"></div>
+</div>
+</div>
+</div>
+</sc-if>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2960}}'>
+class Component extends DCLogic {
+  // While the chart is open, lock the page behind it so scrolling only moves the chart;
+  // the page scrolls again as soon as the chart closes.
+  lockPage(lock) {
+    try {
+      var v = lock ? 'hidden' : '';
+      document.documentElement.style.overflow = v;
+      document.body.style.overflow = v;
+    } catch (e) {}
+  }
+  componentDidUpdate() { this.lockPage(!!(this.state && this.state.view === 'chart')); }
+  componentWillUnmount() { this.lockPage(false); }
+  renderVals() {
+    // Synthetic data: 15 fictional patients, everything below is derived from it.
+    var TODAY = new Date(2026, 10, 13);
+    var MILESTONES = [0, 3, 7, 10, 14];
+    var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var data = [
+      ['Ana Ruiz', 0], ['Tomás Herrera', 1], ['Grace Kim', 2],
+      ['Jordan Blake', 3], ['Daniel Okafor', 3], ['Sofia Marino', 4], ['Hannah Cole', 5], ['Luis Mendoza', 6],
+      ['Priya Shah', 7], ['Owen Fischer', 9],
+      ['Maya Patel', 10], ['Chris Nguyen', 11], ['Rebecca Stone', 12], ['Marcus Lee', 13],
+      ['Elena Torres', 14]
+    ];
+    var rows = data.map(function (d) {
+      var name = d[0], day = d[1];
+      var start = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate() - day);
+      var next = MILESTONES.filter(function (m) { return m >= day; })[0];
+      var diff = next - day;
+      return {
+        name: name,
+        email: name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(' ', '.') + '@example.com',
+        date: MONTHS[start.getMonth()] + ' ' + start.getDate() + ', ' + start.getFullYear(),
+        ago: day === 0 ? 'Today' : day === 1 ? 'Yesterday' : day + ' days ago',
+        day: day,
+        nextDay: next,
+        nextWhen: diff === 0 ? 'Today' : diff === 1 ? 'Tomorrow' : 'In ' + diff + ' days'
+      };
+    });
+    var inRange = function (lo, hi) { return rows.filter(function (r) { return r.day >= lo && r.day <= hi; }).length; };
+    var stats = { enrolled: rows.length, week1: inRange(0, 7), week2: inRange(8, 14) };
+    // The patient chart opens as a full-screen panel over the list; closing it returns to the
+    // same sort and scroll, with the patient just reviewed highlighted.
+    var view = (this.state && this.state.view) || 'list';
+    var selectedName = (this.state && this.state.selected) || null;
+    // Where the tapped card sits on the board, so the full-screen chart opens over the part of the
+    // list the provider is looking at (the real app fills the phone screen instead).
+    var BOARD_H = 2960;
+    var rowCenter = function (e) {
+      try {
+        var el = e && e.currentTarget;
+        var row = el && el.closest('[data-vc-card]'), root = el && el.closest('[data-vc-root]');
+        if (!row || !root) return null;
+        var rr = root.getBoundingClientRect(), rb = row.getBoundingClientRect(), k = rr.height / BOARD_H;
+        var winH = window.innerHeight || 0;
+        // Open at the top edge of the screen; with no window edge to read, just above the tapped card.
+        if (winH && winH < rr.height * 0.9) return Math.max(0, -rr.top) / k;
+        return Math.max(0, (rb.top - rr.top) / k - 120);
+      } catch (err) { return null; }
+    };
+    var patients = rows.map(function (r) {
+      var done = r.day > 14;
+      var segs = [];
+      for (var i = 1; i <= 14; i++) {
+        if (i === 8) segs.push({ gap: true });
+        segs.push({
+          past: done,
+          done: !done && i < r.day,
+          today: !done && i === r.day,
+          todo: !done && i > r.day
+        });
+      }
+      return Object.assign({}, r, {
+        initials: r.name.split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase(),
+        day: Math.min(r.day, 14),
+        isDone: done,
+        active: !done,
+        isW1: !done && r.day <= 7,
+        isW2: !done && r.day >= 8 && r.day <= 11,
+        isFinal: !done && r.day >= 12,
+        segs: segs,
+        open: function (e) { self.setState({ view: 'chart', selected: r.name, video: null, clickY: rowCenter(e) }); },
+        rowBg: r.name === selectedName ? '#E6F6F0' : '',
+        rowRing: r.name === selectedName ? 'inset 4px 0 0 #2AB7B3' : 'none',
+        chevColor: r.name === selectedName ? '#127672' : '#A9BAB7'
+      });
+    });
+    var m = { d0: inRange(0, 2), d3: inRange(3, 6), d7: inRange(7, 9), d10: inRange(10, 13), d14: inRange(14, 14) };
+    // Dot shade follows how many patients are in that stage: busiest = darkest green, emptiest = lightest.
+    var mix = function (a, b, t) {
+      var pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16), out = '#';
+      [16, 8, 0].forEach(function (sh) {
+        var ca = (pa >> sh) & 255, cb = (pb >> sh) & 255;
+        out += ('0' + Math.round(ca + (cb - ca) * t).toString(16)).slice(-2);
+      });
+      return out;
+    };
+    var maxCount = Math.max(1, m.d0, m.d3, m.d7, m.d10, m.d14);
+    var mc = {};
+    Object.keys(m).forEach(function (k) { mc[k] = mix('#CDEEE0', '#0A5248', m[k] / maxCount); });
+    // Sort pills: tap one to sort by it, tap it again to flip direction.
+    var self = this;
+    var sortKey = (this.state && this.state.sortKey) || 'progress';
+    var sortDir = (this.state && this.state.sortDir) || 'asc';
+    var COLS = [
+      { key: 'progress', label: 'Progress', val: function (p) { return p.day; } },
+      { key: 'name', label: 'Name', val: function (p) { return p.name.toLowerCase(); } },
+      { key: 'started', label: 'Started', val: function (p) { return -p.day; } },
+      { key: 'next', label: 'Next email', val: function (p) { return p.nextDay - p.day; } }
+    ];
+    var active = COLS.filter(function (c) { return c.key === sortKey; })[0];
+    patients.sort(function (a, b) {
+      var x = active.val(a), y = active.val(b);
+      var cmp = x < y ? -1 : x > y ? 1 : a.name.localeCompare(b.name);
+      return sortDir === 'asc' ? cmp : -cmp;
+    });
+    var cols = COLS.map(function (c) {
+      var on = c.key === sortKey;
+      return {
+        label: c.label,
+        asc: on && sortDir === 'asc',
+        desc: on && sortDir === 'desc',
+        pressed: on ? 'true' : 'false',
+        bg: on ? '#123F43' : '#FFFFFF',
+        fg: on ? '#FFFFFF' : '#51686B',
+        bd: on ? '#123F43' : '#DCE6E4',
+        sort: function () {
+          self.setState({ sortKey: c.key, sortDir: on && sortDir === 'asc' ? 'desc' : 'asc' });
+        }
+      };
+    });
+    // Patient chart for the selected patient (sample data derived from their program day).
+    var mdy = function (d) { return (d.getMonth() + 1) + '/' + d.getDate() + '/' + d.getFullYear(); };
+    var sel = view === 'chart' ? rows.filter(function (r) { return r.name === selectedName; })[0] : null;
+    var chart = null, VIDEOS = {};
+    if (sel) {
+      var idx = rows.indexOf(sel);
+      var startD = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate() - sel.day);
+      var onDay = function (n) { return new Date(startD.getFullYear(), startD.getMonth(), startD.getDate() + n); };
+      var vids = [
+        { key: 'mouth', title: 'Care of the Mouth', watchedDay: sel.day >= 2 ? 2 : null },
+        { key: 'irrigation', title: 'Irrigation', watchedDay: sel.day >= 7 && idx % 3 !== 0 ? 4 : null }
+      ];
+      chart = {
+        name: sel.name,
+        email: sel.email,
+        phone: '(509) 555-01' + ('0' + (idx * 7 + 12) % 100).slice(-2),
+        videos: vids.map(function (v) {
+          var status = v.watchedDay !== null ? 'Watched on Day ' + v.watchedDay + ' (' + mdy(onDay(v.watchedDay)) + ')' : 'Not watched yet';
+          VIDEOS[v.key] = { title: v.title, note: status };
+          return { title: v.title, status: status, watched: v.watchedDay !== null, notWatched: v.watchedDay === null,
+            open: function () { self.setState({ video: v.key }); } };
+        }),
+        emails: MILESTONES.filter(function (n) { return n <= sel.day; }).map(function (n) {
+          return { text: 'DAY' + n + ' ' + mdy(onDay(n)) + ' 09:00' };
+        })
+      };
+    }
+    var clickY = (this.state && this.state.clickY != null) ? this.state.clickY : null;
+    var chartTop = clickY == null ? 0 : Math.round(Math.max(0, Math.min(BOARD_H - 900, clickY)));
+    var vKey = (this.state && this.state.video) || null;
+    var curVid = sel && vKey ? VIDEOS[vKey] : null;
+    return {
+      patients: patients, stats: stats, m: m, mc: mc, cols: cols,
+      showChart: !!sel,
+      chartTop: chartTop,
+      chart: chart || { videos: [], emails: [] },
+      closeChart: function () { self.setState({ view: 'list', video: null }); },
+      videoOpen: !!curVid,
+      videoTitle: curVid ? curVid.title : '',
+      videoNote: curVid ? curVid.note : '',
+      closeVideo: function () { self.setState({ video: null }); }
+    };
+  }
+}
+</script>
+</body>
+</html>
