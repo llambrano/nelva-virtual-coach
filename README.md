@@ -6,7 +6,7 @@ Dec 14, 2026 · @Libardo
 
 The Virtual Coach patient list and the Patient Chart have been redesigned. This doc lists everything to build in production on desktop and mobile, plus the questions only you can answer. Tick each item as you finish it.
 
-- **Clickable prototype:** https://llambrano.github.io/nelva-virtual-coach/ (desktop and mobile, built from the files in `design/`).
+- **GitHub:** everything is in the [nelva-virtual-coach](https://github.com/llambrano/nelva-virtual-coach) repo: this doc as the README, the canvas source files in `design/`, and a [clickable prototype](https://llambrano.github.io/nelva-virtual-coach/) of desktop and mobile that opens in any browser.
 - **Design to match:** [Nelva Patient Table Redesign](https://claude.ai/artifact/LiwgxbW8gctB1XyT9d5btz) design canvas. The Desktop and Mobile boards are interactive: press Play, then click rows, milestones, headers and buttons. The two "Patient Chart" boards on the right show the old layout. Use them for reference only.
 - **What changed:** a milestone strip and summary boxes that act as filters, sortable columns, and rows that open the chart in a lightbox. The chart gets a scrolling body with pinned buttons, a new section order, video and report lightboxes, and a redesigned Virtual Coach row.
 - **Data in the mockup** is made up: 15 fictional patients, with "today" set to 11/13/2026. Production uses real patient data and today's date.
