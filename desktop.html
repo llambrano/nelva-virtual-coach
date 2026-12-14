@@ -22,6 +22,8 @@ a{color:#127672}a:hover{color:#123F43}
 .vc-vid:hover .vc-vid-t{color:#127672;text-decoration-color:#127672}
 .vc-back:hover{color:#127672}
 .vc-deact:hover{background:#FBEDEB !important;color:#B3261E !important}
+.vc-react:hover{background:#DDF4EC !important;color:#127672 !important}
+.vc-folder:hover{background:#5CCBC7 !important}
 .vc-scroll{overscroll-behavior:contain}
 .vc-scroll::-webkit-scrollbar{width:16px}
 .vc-scroll::-webkit-scrollbar-track{background:#E9EFED;border-radius:4px}
@@ -118,6 +120,7 @@ body{padding-top:var(--bar,40px)}
 <sc-if value="{{p.isW2}}" hint-placeholder-val="{{false}}"><div style="display: flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; background: #E8F0F6; color: #2C5F82; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 10.5px; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 50%; background: #2C5F82"></span>Week 2</div></sc-if>
 <sc-if value="{{p.isFinal}}" hint-placeholder-val="{{false}}"><div style="display: flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; background: #FDF1DF; color: #8A560C; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 10.5px; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 50%; background: #8A560C"></span>Final days</div></sc-if>
 <sc-if value="{{p.isDone}}" hint-placeholder-val="{{false}}"><div style="display: flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; background: #E9EFED; color: #51686B; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 10.5px; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 50%; background: #51686B"></span>Completed</div></sc-if>
+<sc-if value="{{p.isPaused}}" hint-placeholder-val="{{false}}"><div style="display: flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 10.5px; white-space: nowrap; background: #FBEDEB; color: #B3261E"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" style="width: 9px; height: 9px"><rect x="5" y="4" width="5" height="16" rx="1"></rect><rect x="14" y="4" width="5" height="16" rx="1"></rect></svg>Paused</div></sc-if>
 </div>
 <div role="img" aria-label="Day {{p.day}} of 14" style="display: flex; gap: 3px">
 <sc-for list="{{p.segs}}" as="s" hint-placeholder-count="15">
@@ -125,12 +128,15 @@ body{padding-top:var(--bar,40px)}
 <sc-if value="{{s.today}}" hint-placeholder-val="{{false}}"><span style="flex: 1; height: 6px; border-radius: 2px; background: #2AB7B3; box-shadow: 0 0 0 2px rgba(42,183,179,.25)"></span></sc-if>
 <sc-if value="{{s.todo}}" hint-placeholder-val="{{true}}"><span style="flex: 1; height: 6px; border-radius: 2px; background: #E9EFED"></span></sc-if>
 <sc-if value="{{s.past}}" hint-placeholder-val="{{false}}"><span style="flex: 1; height: 6px; border-radius: 2px; background: #DCE6E4"></span></sc-if>
+<sc-if value="{{s.pdone}}" hint-placeholder-val="{{false}}"><span style="flex: 1; height: 6px; border-radius: 2px; background: #A9BAB7"></span></sc-if>
+<sc-if value="{{s.ptoday}}" hint-placeholder-val="{{false}}"><span style="flex: 1; height: 6px; border-radius: 2px; background: #7F9592"></span></sc-if>
 <sc-if value="{{s.gap}}" hint-placeholder-val="{{false}}"><span style="flex: none; width: 6px"></span></sc-if>
 </sc-for>
 </div>
 </div>
 <div>
 <sc-if value="{{p.isDone}}" hint-placeholder-val="{{false}}"><div style="font-size: 12px; color: #51686B">Program complete</div></sc-if>
+<sc-if value="{{p.isPaused}}" hint-placeholder-val="{{false}}"><div style="display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#B3261E" stroke-width="2" stroke-linecap="round" style="width: 15px; height: 15px; flex: none"><circle cx="12" cy="12" r="9"></circle><path d="M10 9v6M14 9v6"></path></svg><div style="display: flex; flex-direction: column; gap: 1px"><div style="font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 12.5px; color: #B3261E">Emails paused</div><div style="font-size: 11.5px; color: #51686B">Deactivated</div></div></div></sc-if>
 <sc-if value="{{p.active}}" hint-placeholder-val="{{true}}">
 <div style="display: flex; align-items: center; gap: 8px">
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#127672" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 15px; height: 15px; flex: none"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
@@ -172,7 +178,7 @@ body{padding-top:var(--bar,40px)}
 <button type="button" style="height: 44px; border-radius: 8px; border: 1px solid #DCE6E4; background: #F1EEE7; color: #123F43; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: .04em; cursor: pointer">RESET PROGRESS</button>
 <button type="button" class="vc-back" onClick="{{openReport}}" style="height: 44px; border-radius: 8px; border: none; background: #123F43; color: #FFFFFF; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: .04em; cursor: pointer">REPORT</button>
 </div>
-<div class="vc-scroll" tabindex="0" aria-label="Patient record" style="display: flex; flex-direction: column; gap: 10px; max-height: 470px; overflow-y: auto; padding: 2px 12px 2px 2px; margin-right: -20px">
+<div class="vc-scroll" tabindex="0" aria-label="Patient record" style="display: flex; flex-direction: column; gap: 10px; max-height: {{chartScroll}}px; overflow-y: auto; padding: 2px 12px 2px 2px; margin-right: -20px">
 <div style="display: flex; align-items: center; gap: 12px; background: #FFFFFF; border: 1px solid #DCE6E4; border-radius: 8px; padding: 0 14px; height: 40px; font-size: 13px">
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#127672" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 15px; height: 15px; flex: none"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>{{chart.name}}
 </div>
@@ -187,13 +193,24 @@ body{padding-top:var(--bar,40px)}
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#127672" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 15px; height: 15px; flex: none"><rect x="2" y="6" width="14" height="12" rx="2"></rect><path d="m16 10 6-3v10l-6-3"></path></svg>Videos Watched: None
 </div>
 <div style="margin-top: 14px; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #51686B">Virtual coach</div>
+<sc-if value="{{chart.active}}" hint-placeholder-val="{{true}}">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #FFFFFF; border: 1px solid #DCE6E4; border-radius: 8px; padding: 8px 8px 8px 14px">
 <div style="display: flex; align-items: center; gap: 10px; min-width: 0">
 <span style="flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #DDF4EC; color: #127672; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 12px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #2AB7B3"></span>Active</span>
 <span style="font-size: 13px; color: #51686B">Emails go out on days 0, 3, 7, 10 and 14</span>
 </div>
-<button type="button" class="vc-back vc-deact" style="flex: none; display: inline-flex; align-items: center; gap: 7px; height: 44px; padding: 0 14px; border-radius: 8px; border: 1.5px solid #E7C3BF; background: #FFFFFF; color: #B3261E; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 13px; cursor: pointer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="width: 15px; height: 15px"><circle cx="12" cy="12" r="9"></circle><path d="M10 9v6M14 9v6"></path></svg>Deactivate</button>
+<button type="button" class="vc-back vc-deact" onClick="{{chart.toggle}}" style="flex: none; display: inline-flex; align-items: center; gap: 7px; height: 44px; padding: 0 14px; border-radius: 8px; border: 1.5px solid #E7C3BF; background: #FFFFFF; color: #B3261E; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 13px; cursor: pointer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="width: 15px; height: 15px"><circle cx="12" cy="12" r="9"></circle><path d="M10 9v6M14 9v6"></path></svg>Deactivate</button>
 </div>
+</sc-if>
+<sc-if value="{{chart.paused}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #FFFFFF; border: 1px solid #E7C3BF; border-radius: 8px; padding: 8px 8px 8px 14px">
+<div style="display: flex; align-items: center; gap: 10px; min-width: 0">
+<span style="flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #FBEDEB; color: #B3261E; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 12px"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" style="width: 10px; height: 10px"><rect x="5" y="4" width="5" height="16" rx="1"></rect><rect x="14" y="4" width="5" height="16" rx="1"></rect></svg>Paused</span>
+<span style="font-size: 13px; color: #51686B">Emails are paused. No more emails go out until the patient is reactivated.</span>
+</div>
+<button type="button" class="vc-back vc-react" onClick="{{chart.toggle}}" style="flex: none; display: inline-flex; align-items: center; gap: 7px; height: 44px; padding: 0 14px; border-radius: 8px; border: 1.5px solid #2AB7B3; background: #FFFFFF; color: #127672; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 13px; cursor: pointer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width: 15px; height: 15px"><circle cx="12" cy="12" r="9"></circle><path d="m10 8 6 4-6 4z"></path></svg>Reactivate</button>
+</div>
+</sc-if>
 <sc-for list="{{chart.emails}}" as="em" hint-placeholder-count="2">
 <div style="display: flex; align-items: center; gap: 12px; background: #FFFFFF; border: 1px solid #DCE6E4; border-radius: 8px; padding: 0 14px; height: 40px; font-size: 13px">
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#127672" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 15px; height: 15px; flex: none"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>{{em.text}}
@@ -240,18 +257,18 @@ body{padding-top:var(--bar,40px)}
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 20px; color: #FFFFFF">
 <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
 <div style="font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{report.file}}</div>
-<div style="display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: #9FDCC3"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px; flex: none"><path d="m5 12 5 5 9-10"></path></svg>Saved to [Practice storage] › Virtual Coach Reports</div>
+<div style="display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: #9FDCC3"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px; flex: none"><path d="m5 12 5 5 9-10"></path></svg>Saved to Google Drive › Patients › {{report.folder}}</div>
 </div>
 <div style="display: flex; align-items: center; gap: 8px; flex: none">
-<button type="button" class="vc-back" style="height: 44px; padding: 0 16px; border-radius: 10px; border: none; background: rgba(255,255,255,.12); color: #FFFFFF; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 13px; cursor: pointer">Download</button>
-<button type="button" class="vc-back" style="height: 44px; padding: 0 16px; border-radius: 10px; border: none; background: rgba(255,255,255,.12); color: #FFFFFF; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 13px; cursor: pointer">Print</button>
+<button type="button" class="vc-folder" aria-label="View in {{report.first}}'s folder on Google Drive (opens in a new tab)" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 10px; border: none; background: #2AB7B3; color: #0C2B2E; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 13px; cursor: pointer; white-space: nowrap"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; flex: none"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>View in {{report.first}}'s folder<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width: 13px; height: 13px; flex: none"><path d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"></path></svg></button>
 <button type="button" class="vc-back" aria-label="Close report" onClick="{{closeReport}}" style="width: 44px; height: 44px; border-radius: 10px; border: none; background: rgba(255,255,255,.12); color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer">
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="width: 18px; height: 18px"><path d="M6 6l12 12M18 6 6 18"></path></svg>
 </button>
 </div>
 </div>
-<div class="vc-scroll" tabindex="0" aria-label="Report preview" style="background: #5C6E6C; padding: 22px; max-height: 760px; overflow-y: auto">
-<div style="width: 560px; min-height: 725px; margin: 0 auto; box-sizing: border-box; background: #FFFFFF; padding: 36px 40px 28px; box-shadow: 0 4px 18px rgba(0,0,0,.25); display: flex; flex-direction: column; gap: 16px; color: #123F43; font-size: 12px">
+<div aria-label="Report preview" style="background: #5C6E6C; padding: 22px; height: {{reportPageH}}px; overflow: hidden">
+<sc-if value="{{rp1}}" hint-placeholder-val="{{true}}">
+<div style="width: 560px; height: 725px; overflow: hidden; margin: 0 auto; transform: scale({{reportScale}}); transform-origin: top center; box-sizing: border-box; background: #FFFFFF; padding: 36px 40px 28px; box-shadow: 0 4px 18px rgba(0,0,0,.25); display: flex; flex-direction: column; gap: 16px; color: #123F43; font-size: 12px">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 3px solid #123F43">
 <div style="display: flex; align-items: center; gap: 8px">
 <svg aria-hidden="true" viewBox="0 0 200 200" style="width: 26px; height: 26px"><path d="M 128.15 44.76 A 62 62 0 1 0 92.44 161.54" fill="none" stroke="#123F43" stroke-width="26" stroke-linecap="round"></path><path d="M 103.24 161.92 A 62 62 0 0 0 160.41 86.05" fill="none" stroke="#2AB7B3" stroke-width="26" stroke-linecap="round"></path><circle cx="126.87" cy="79.01" r="14" fill="#F47C6B"></circle></svg>
@@ -269,7 +286,7 @@ body{padding-top:var(--bar,40px)}
 <div><div style="font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: #51686B; font-weight: 700">Email</div><div style="font-size: 12.5px">{{chart.email}}</div></div>
 <div><div style="font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: #51686B; font-weight: 700">Program day</div><div style="font-size: 12.5px">{{report.day}} · {{report.stage}}</div></div>
 <div><div style="font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: #51686B; font-weight: 700">Phone</div><div style="font-size: 12.5px">{{chart.phone}}</div></div>
-<div><div style="font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: #51686B; font-weight: 700">Virtual Coach</div><div style="font-size: 12.5px">Activated · next email {{report.next}}</div></div>
+<div><div style="font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: #51686B; font-weight: 700">Virtual Coach</div><div style="font-size: 12.5px">{{report.coach}}</div></div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <div style="font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 12px; letter-spacing: .06em; text-transform: uppercase">Consent videos</div>
@@ -292,10 +309,42 @@ body{padding-top:var(--bar,40px)}
 </div>
 </div>
 <div style="margin-top: auto; padding-top: 10px; border-top: 1px solid #DCE6E4; display: flex; justify-content: space-between; font-size: 10px; color: #51686B">
-<span>Confidential patient information</span><span>Page 1 of 1</span>
+<span>Confidential patient information</span><span>Page 1 of {{report.pages}}</span>
 </div>
 </div>
+</sc-if>
+<sc-if value="{{rp2}}" hint-placeholder-val="{{false}}">
+<div style="width: 560px; height: 725px; overflow: hidden; margin: 0 auto; transform: scale({{reportScale}}); transform-origin: top center; box-sizing: border-box; background: #FFFFFF; padding: 36px 40px 28px; box-shadow: 0 4px 18px rgba(0,0,0,.25); display: flex; flex-direction: column; gap: 16px; color: #123F43; font-size: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 3px solid #123F43">
+<div style="display: flex; align-items: center; gap: 8px">
+<svg aria-hidden="true" viewBox="0 0 200 200" style="width: 26px; height: 26px"><path d="M 128.15 44.76 A 62 62 0 1 0 92.44 161.54" fill="none" stroke="#123F43" stroke-width="26" stroke-linecap="round"></path><path d="M 103.24 161.92 A 62 62 0 0 0 160.41 86.05" fill="none" stroke="#2AB7B3" stroke-width="26" stroke-linecap="round"></path><circle cx="126.87" cy="79.01" r="14" fill="#F47C6B"></circle></svg>
+<div style="font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 16px; letter-spacing: .12em">NELVA</div>
 </div>
+<div style="text-align: right; font-size: 11px; color: #51686B">[Practice name]<br>Generated {{report.generated}}</div>
+</div>
+<div>
+<div style="font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 18px">Activity timeline</div>
+<div style="font-size: 11.5px; color: #51686B">{{chart.name}} · everything that happened in the program, in order</div>
+</div>
+<div style="border: 1px solid #DCE6E4; border-radius: 6px; overflow: hidden">
+<div style="display: grid; grid-template-columns: 70px 110px minmax(0, 1fr); gap: 12px; padding: 7px 12px; background: #F7F5F0; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: #51686B; font-weight: 700"><span>Day</span><span>Date</span><span>Event</span></div>
+<sc-for list="{{report.timeline}}" as="ev" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 70px 110px minmax(0, 1fr); gap: 12px; padding: 7px 12px; border-top: 1px solid #DCE6E4; font-size: 12px"><span style="font-weight: 700">{{ev.day}}</span><span>{{ev.date}}</span><span>{{ev.text}}</span></div>
+</sc-for>
+</div>
+<div style="margin-top: auto; padding-top: 10px; border-top: 1px solid #DCE6E4; display: flex; justify-content: space-between; font-size: 10px; color: #51686B">
+<span>Confidential patient information</span><span>Page 2 of {{report.pages}}</span>
+</div>
+</div>
+</sc-if>
+</div>
+<sc-if value="{{report.multi}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; align-items: center; justify-content: center; gap: 14px; height: 60px; background: #4E5F5D; border-top: 1px solid rgba(255,255,255,.08)">
+<button type="button" class="vc-back" onClick="{{report.prev}}" aria-disabled="{{report.atFirst}}" aria-label="Previous page" style="height: 44px; padding: 0 16px; border-radius: 10px; border: none; background: #FFFFFF; color: #123F43; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; opacity: {{report.prevOp}}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px"><path d="m15 6-6 6 6 6"></path></svg>Previous</button>
+<div aria-live="polite" style="min-width: 96px; text-align: center; color: #FFFFFF; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 13px">Page {{report.page}} of {{report.pages}}</div>
+<button type="button" class="vc-back" onClick="{{report.next2}}" aria-disabled="{{report.atLast}}" aria-label="Next page" style="height: 44px; padding: 0 16px; border-radius: 10px; border: none; background: #FFFFFF; color: #123F43; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; opacity: {{report.nextOp}}">Next<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px"><path d="m9 6 6 6-6 6"></path></svg></button>
+</div>
+</sc-if>
 </div>
 </div>
 </sc-if>
@@ -358,6 +407,9 @@ class Component extends DCLogic {
       w2: { lo: 8, hi: 14, label: 'second week (days 8–14)' }
     };
     var filter = (this.state && this.state.filter) || null;
+    // Deactivated (paused) patients: Virtual Coach emails stop until the practice reactivates them.
+    // Two sample patients start paused; Deactivate / Reactivate in the chart toggles it.
+    var paused = (this.state && this.state.paused) || { 'Owen Fischer': true, 'Rebecca Stone': true };
     var setFilter = function (key) {
       return function () { self.setState({ filter: (key && key !== filter) ? key : null }); };
     };
@@ -433,21 +485,29 @@ class Component extends DCLogic {
         if (!row || !root) return null;
         var rr = root.getBoundingClientRect(), rb = row.getBoundingClientRect(), k = rr.height / BOARD_H;
         var winH = window.innerHeight || 0;
-        // The window shows only part of the board: use the top edge of the window.
-        if (winH && winH < rr.height * 0.9) return Math.max(0, -rr.top) / k;
+        // The window shows only part of the board: use the top edge of the window, and how much
+        // of the board is on screen, so each lightbox can be sized to fit the screen.
+        if (winH && winH < rr.height * 0.9) {
+          var visTop = Math.max(0, rr.top), visBottom = Math.min(winH, rr.bottom);
+          return { top: (visTop - rr.top) / k, viewH: (visBottom - visTop) / k };
+        }
         // No window edge to read (the whole board fits the frame): start just above the clicked row.
-        return Math.max(0, (rb.top - rr.top) / k - 120);
+        return { top: Math.max(0, (rb.top - rr.top) / k - 120), viewH: null };
       } catch (err) { return null; }
     };
     var patients = rows.map(function (r) {
       var done = r.day > 14;
+      var isP = !done && !!paused[r.name];
       var segs = [];
       for (var i = 1; i <= 14; i++) {
         if (i === 8) segs.push({ gap: true });
+        var live = !done && !isP;
         segs.push({
           past: done,
-          done: !done && i < r.day,
-          today: !done && i === r.day,
+          done: live && i < r.day,
+          today: live && i === r.day,
+          pdone: isP && i < r.day,
+          ptoday: isP && i === r.day,
           todo: !done && i > r.day
         });
       }
@@ -455,12 +515,13 @@ class Component extends DCLogic {
         initials: r.name.split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase(),
         day: Math.min(r.day, 14),
         isDone: done,
-        active: !done,
-        isW1: !done && r.day <= 7,
-        isW2: !done && r.day >= 8 && r.day <= 11,
-        isFinal: !done && r.day >= 12,
+        isPaused: isP,
+        active: !done && !isP,
+        isW1: !done && !isP && r.day <= 7,
+        isW2: !done && !isP && r.day >= 8 && r.day <= 11,
+        isFinal: !done && !isP && r.day >= 12,
         segs: segs,
-        open: function (e) { self.setState({ view: 'chart', selected: r.name, video: null, report: false, clickY: rowCenter(e) }); },
+        open: function (e) { var at = rowCenter(e) || {}; self.setState({ view: 'chart', selected: r.name, video: null, report: false, clickY: at.top != null ? at.top : null, viewH: at.viewH || null }); },
         rowBg: r.name === selectedName ? '#E6F6F0' : '',
         rowRing: r.name === selectedName ? 'inset 4px 0 0 #2AB7B3' : 'none',
         chevColor: r.name === selectedName ? '#127672' : '#A9BAB7'
@@ -473,7 +534,7 @@ class Component extends DCLogic {
       { key: 'name', label: 'Patient', val: function (p) { return p.name.toLowerCase(); } },
       { key: 'started', label: 'Started', val: function (p) { return -p.day; } },
       { key: 'progress', label: 'Program progress', val: function (p) { return p.day; } },
-      { key: 'next', label: 'Next email', val: function (p) { return p.nextDay - p.day; } }
+      { key: 'next', label: 'Next email', val: function (p) { return p.isPaused ? 99 : p.nextDay - p.day; } }
     ];
     var active = COLS.filter(function (c) { return c.key === sortKey; })[0];
     patients.sort(function (a, b) {
@@ -517,6 +578,13 @@ class Component extends DCLogic {
           return { title: v.title, status: status, watched: v.watchedDay !== null, notWatched: v.watchedDay === null,
             open: function () { self.setState({ video: v.key }); } };
         }),
+        active: !paused[sel.name],
+        paused: !!paused[sel.name],
+        toggle: function () {
+          var next = Object.assign({}, paused);
+          if (next[sel.name]) delete next[sel.name]; else next[sel.name] = true;
+          self.setState({ paused: next });
+        },
         emails: MILESTONES.filter(function (n) { return n <= sel.day; }).map(function (n) {
           return { text: 'DAY' + n + ' ' + mdy(onDay(n)) + ' 09:00' };
         })
@@ -524,37 +592,86 @@ class Component extends DCLogic {
     }
     var clamp = function (v, lo, hi) { return Math.max(lo, Math.min(hi, v)); };
     var clickY = (this.state && this.state.clickY != null) ? this.state.clickY : null;
-    var chartTop = clickY == null ? 64 : Math.round(clamp(clickY + 24, 24, BOARD_H - 830));
-    var videoTop = clickY == null ? 140 : Math.round(clamp(clickY + 100, 24, BOARD_H - 540));
+    // Every lightbox opens 24px below the top of the screen and is sized to fit the screen: its
+    // title bar and buttons stay pinned and only the content area below them scrolls (it shrinks
+    // on short screens), so the buttons at the top are always visible, however long the content.
+    var viewH = (this.state && this.state.viewH) || null;
+    var fit = function (chrome, maxScroll, minScroll) {
+      return viewH == null ? maxScroll : Math.round(clamp(viewH - 48 - chrome, minScroll, maxScroll));
+    };
+    var place = function (scroll, chrome) {
+      if (clickY == null) return 40;
+      if (viewH != null) return Math.round(clickY + 24);
+      return Math.round(clamp(clickY + 24, 24, BOARD_H - scroll - chrome - 24));
+    };
+    var chartScroll = fit(360, 470, 200);
+    var chartTop = place(chartScroll, 360);
+    var videoTop = clickY == null ? 140 : viewH != null ? Math.round(clickY + 60) : Math.round(clamp(clickY + 100, 24, BOARD_H - 540));
     // Report: a PDF of the chart, saved automatically to the practice's chosen storage and
     // previewed in a lightbox stacked on top of the chart.
-    var report = { file: '', generated: '', start: '', day: '', stage: '', next: '' };
+    var report = { file: '', generated: '', start: '', day: '', stage: '', next: '', coach: '', first: '', folder: '' };
     if (sel) {
       var nextN = MILESTONES.filter(function (n) { return n > sel.day; })[0];
       report = {
         file: 'VirtualCoach_Report_' + sel.name.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '') + '_' + mdy(TODAY).replace(/\//g, '-') + '.pdf',
         generated: mdy(TODAY),
+        // Each patient has a Google Drive folder holding all their documents, this report included.
+        first: sel.name.split(' ')[0],
+        folder: sel.name,
         start: mdy(startD),
         day: 'Day ' + Math.min(sel.day, 14) + ' of 14',
         stage: sel.day <= 7 ? 'Week 1' : sel.day <= 11 ? 'Week 2' : 'Final days',
-        next: nextN != null ? 'Day ' + nextN + ' (' + mdy(onDay(nextN)) + ')' : 'none (program complete)'
+        next: nextN != null ? 'Day ' + nextN + ' (' + mdy(onDay(nextN)) + ')' : 'none (program complete)',
+        coach: paused[sel.name] ? 'Paused (deactivated) · no emails until reactivated'
+          : 'Active · next email ' + (nextN != null ? 'Day ' + nextN + ' (' + mdy(onDay(nextN)) + ')' : 'none (program complete)')
       };
     }
     var reportOpen = !!(sel && this.state && this.state.report);
-    var reportTop = clickY == null ? 40 : Math.round(clamp(clickY + 24, 24, BOARD_H - 900));
+    // Multi-page reports get Previous / Next buttons under the page (hidden for one-page reports).
+    var PAGES = 2;
+    var rpage = Math.min(PAGES, Math.max(1, (this.state && this.state.rpage) || 1));
+    if (sel) {
+      var tl = [{ d: 0, text: 'Enrolled in Virtual Coach' }];
+      MILESTONES.filter(function (n) { return n <= sel.day; }).forEach(function (n) { tl.push({ d: n, text: 'Virtual Coach email sent (DAY' + n + ', 9:00 AM)' }); });
+      chart.videos.forEach(function (v) { if (v.watched) tl.push({ d: parseInt(v.status.replace(/^Watched on Day (\d+).*$/, '$1'), 10), text: 'Watched "' + v.title + '"' }); });
+      if (paused[sel.name]) tl.push({ d: sel.day, text: 'Deactivated by the practice: emails paused' });
+      tl.sort(function (a, b) { return a.d - b.d; });
+      report.timeline = tl.map(function (e) { return { day: 'Day ' + e.d, date: mdy(onDay(e.d)), text: e.text }; });
+    } else { report.timeline = []; }
+    report.pages = PAGES;
+    report.page = rpage;
+    report.multi = PAGES > 1;
+    report.atFirst = rpage === 1 ? 'true' : 'false';
+    report.atLast = rpage === PAGES ? 'true' : 'false';
+    report.prevOp = rpage === 1 ? '.45' : '1';
+    report.nextOp = rpage === PAGES ? '.45' : '1';
+    report.prev = function () { if (rpage > 1) self.setState({ rpage: rpage - 1 }); };
+    report.next2 = function () { if (rpage < PAGES) self.setState({ rpage: rpage + 1 }); };
+    // The report is always one letter-size page (560 x 725 here, 8.5 x 11 in), so it never scrolls:
+    // the whole page is scaled to fit the screen height under the pinned top bar.
+    var reportScroll = fit(124, 769, 260);
+    var reportScale = Math.min(1, (reportScroll - 44) / 725);
+    var reportPageH = Math.round(725 * reportScale);
+    var reportTop = place(reportScroll, 64);
     var vKey = (this.state && this.state.video) || null;
     var curVid = sel && vKey ? VIDEOS[vKey] : null;
     return {
       showList: !sel,
       showChart: !!sel,
       chartTop: chartTop,
+      chartScroll: chartScroll,
+      reportScroll: reportScroll,
+      reportScale: reportScale.toFixed(3),
+      rp1: rpage === 1,
+      rp2: rpage === 2,
+      reportPageH: reportPageH,
       videoTop: videoTop,
       chart: chart || { videos: [], emails: [] },
       closeChart: function () { self.setState({ view: 'list', video: null, report: false }); },
       report: report,
       reportOpen: reportOpen,
       reportTop: reportTop,
-      openReport: function () { self.setState({ report: true, video: null }); },
+      openReport: function () { self.setState({ report: true, video: null, rpage: 1 }); },
       closeReport: function () { self.setState({ report: false }); },
       videoOpen: !!curVid,
       videoTitle: curVid ? curVid.title : '',
