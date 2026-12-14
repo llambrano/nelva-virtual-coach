@@ -14,6 +14,19 @@ BOARDS = [
     ("mobile", "Virtual Coach — mobile prototype", 390),
 ]
 
+# The canvas positions lightboxes inside one tall board. In a real window they are pinned
+# to the top of the screen instead (production spec: position: fixed; top: 24px), just
+# below the prototype bar, whose height is kept in --bar.
+FIXED_CSS = {
+    "desktop": """
+#board [role=dialog]{position:fixed!important;inset:var(--bar,40px) 0 0 0!important;padding-top:24px!important;overflow-y:auto}
+""",
+    "mobile": """
+#board [role=dialog]{position:fixed!important;top:var(--bar,40px)!important;bottom:0!important;height:auto!important;
+  left:max(0px,calc(50% - 195px))!important;right:auto!important;width:min(100%,390px)!important}
+""",
+}
+
 PAGE = """<!doctype html>
 <html lang="en">
 <head>
@@ -23,7 +36,8 @@ PAGE = """<!doctype html>
 {helmet}
 <style>
 html,body{{margin:0;background:#E9EFED}}
-.proto-bar{{position:sticky;top:0;z-index:50;display:flex;gap:16px;align-items:center;justify-content:space-between;
+body{{padding-top:var(--bar,40px)}}
+.proto-bar{{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;gap:16px;align-items:center;justify-content:space-between;
   padding:10px 20px;background:#123F43;color:#fff;font:600 14px 'Source Sans 3',system-ui,sans-serif}}
 .proto-bar a{{color:#9FDCC3;text-decoration:none;margin-left:16px}}
 .proto-bar a:hover{{color:#fff}}
@@ -32,7 +46,7 @@ html,body{{margin:0;background:#E9EFED}}
 .proto-board{{width:{width}px;margin:0 auto;box-shadow:0 0 0 1px #DCE6E4}}
 @media (max-width:{width}px){{.proto-board{{margin:0}}}}
 @media (max-width:700px){{.proto-note{{display:none}}}}
-</style>
+{fixed_css}</style>
 </head>
 <body>
 <div class="proto-bar">
@@ -46,6 +60,11 @@ html,body{{margin:0;background:#E9EFED}}
 <script src="prototype/runtime.js"></script>
 <script>
 {script}
+(function () {{
+  var bar = document.querySelector('.proto-bar');
+  var setBar = function () {{ document.documentElement.style.setProperty('--bar', bar.offsetHeight + 'px'); }};
+  setBar(); window.addEventListener('resize', setBar);
+}})();
 mountBoard(Component, document.getElementById('tpl'), document.getElementById('board'));
 </script>
 </body>
@@ -62,7 +81,7 @@ def build(name, title, width):
     if "</script" in template:
         raise SystemExit(f"{name}: template contains a script tag")
     cur = {k: (' aria-current="page"' if k == name else "") for k in ("home", "desktop", "mobile")}
-    html = PAGE.format(title=title, helmet=helmet, width=width, template=template, script=script,
+    html = PAGE.format(fixed_css=FIXED_CSS[name].strip() + "\n", title=title, helmet=helmet, width=width, template=template, script=script,
                        cur_home=cur["home"], cur_desktop=cur["desktop"], cur_mobile=cur["mobile"])
     (ROOT / f"{name}.html").write_text(html, encoding="utf-8")
     print("wrote", f"{name}.html")
